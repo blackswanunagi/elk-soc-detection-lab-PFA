@@ -1,0 +1,15 @@
+// 31. User Added to Administrators Group - Winlogbeat
+// Severity: Critical | Risk score: 90 | MITRE ATT&CK: T1098.007
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4732"
+  AND @timestamp >= NOW() - 1 day
+  AND TO_LOWER(winlog.event_data.TargetUserName) RLIKE ".*(administrators|administrateur).*"
+| KEEP @timestamp,
+       host.name,
+       winlog.event_data.SubjectUserName,
+       winlog.event_data.MemberName,
+       winlog.event_data.TargetUserName,
+       winlog.event_data.TargetDomainName,
+       _id
+| SORT @timestamp DESC

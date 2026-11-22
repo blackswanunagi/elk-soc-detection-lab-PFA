@@ -1,0 +1,20 @@
+// 06. Suspicious Network Connection - Winlogbeat
+// Severity: Medium | Risk score: 50 | MITRE ATT&CK: T1105, T1059.001
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE host.os.type == "windows"
+  AND winlog.event_id == "4104"
+  AND (
+    winlog.event_data.ScriptBlockText LIKE "*Invoke-WebRequest*"
+    OR winlog.event_data.ScriptBlockText LIKE "*Invoke-RestMethod*"
+    OR winlog.event_data.ScriptBlockText LIKE "*WebClient*"
+    OR winlog.event_data.ScriptBlockText LIKE "*DownloadString*"
+    OR winlog.event_data.ScriptBlockText LIKE "*DownloadFile*"
+    OR winlog.event_data.ScriptBlockText LIKE "*DownloadData*"
+    OR winlog.event_data.ScriptBlockText LIKE "*Start-BitsTransfer*"
+    OR winlog.event_data.ScriptBlockText LIKE "*System.Net.WebRequest*"
+    OR winlog.event_data.ScriptBlockText LIKE "*System.Net.Http*"
+    OR winlog.event_data.ScriptBlockText LIKE "*Net.WebClient*"
+    OR winlog.event_data.ScriptBlockText LIKE "*http://*"
+    OR winlog.event_data.ScriptBlockText LIKE "*https://*"
+  )

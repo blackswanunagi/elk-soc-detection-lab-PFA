@@ -1,0 +1,4 @@
+# 33. Windows Account Creation - Winlogbeat
+# Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1136.001
+# Rule type: Query
+event.code: 4720

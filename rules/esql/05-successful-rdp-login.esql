@@ -1,0 +1,12 @@
+// 05. Successful RDP Login
+// Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1021.001
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4624"
+  AND winlog.event_data.LogonType == "10"
+| KEEP @timestamp, _id, _version, _index,
+       event.code,
+       winlog.event_data.LogonType,
+       winlog.event_data.TargetUserName,
+       winlog.event_data.IpAddress
+| LIMIT 100

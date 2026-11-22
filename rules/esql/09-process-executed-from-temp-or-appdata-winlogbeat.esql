@@ -1,0 +1,9 @@
+// 09. Process Executed from Temp or AppData - Winlogbeat
+// Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1204.002, T1036
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4688"
+  AND @timestamp >= NOW() - 1 day
+  AND TO_LOWER(winlog.event_data.NewProcessName) RLIKE ".*(temp|appdata).*"
+| KEEP @timestamp, event.code, winlog.event_data.NewProcessName, host.name, user.name, _id, _version, _index
+| SORT @timestamp DESC

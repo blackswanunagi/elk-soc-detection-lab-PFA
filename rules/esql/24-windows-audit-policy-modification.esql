@@ -1,0 +1,14 @@
+// 24. Windows Audit Policy Modification
+// Severity: High | Risk score: 73 | MITRE ATT&CK: T1562.002
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4719"
+  AND @timestamp >= NOW() - 1 day
+| KEEP @timestamp,
+       host.name,
+       winlog.event_data.SubjectUserName,
+       winlog.event_data.SubjectDomainName,
+       winlog.event_data.CategoryId,
+       winlog.event_data.SubcategoryGuid,
+       _id
+| SORT @timestamp DESC

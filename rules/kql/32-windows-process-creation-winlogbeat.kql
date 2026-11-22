@@ -1,0 +1,11 @@
+# 32. Windows Process Creation - Winlogbeat
+# Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1059
+# Rule type: Query
+event.code: 4688 AND
+(winlog.event_data.NewProcessName: *powershell.exe OR
+ winlog.event_data.NewProcessName: *cmd.exe OR
+ winlog.event_data.NewProcessName: *cscript.exe OR
+ winlog.event_data.NewProcessName: *mshta.exe OR
+ winlog.event_data.NewProcessName: *rundll32.exe OR
+ winlog.event_data.NewProcessName: *regsvr32.exe OR
+ winlog.event_data.NewProcessName: *certutil.exe)

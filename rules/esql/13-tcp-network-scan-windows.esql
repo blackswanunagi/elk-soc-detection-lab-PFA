@@ -1,0 +1,20 @@
+// 13. TCP Network Scan - Windows
+// Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1046
+
+FROM winlogbeat-*
+| WHERE event.code == "3"
+  AND winlog.event_data.Protocol == "tcp"
+  AND @timestamp >= NOW() - 5 minutes
+  AND winlog.event_data.SourceIp IS NOT NULL
+  AND winlog.event_data.DestinationIp IS NOT NULL
+  AND winlog.event_data.DestinationPort IS NOT NULL
+  AND winlog.event_data.SourceIp NOT IN ("127.0.0.1", "::1")
+| STATS
+    connection_count = COUNT(*),
+    unique_ports     = COUNT_DISTINCT(winlog.event_data.DestinationPort),
+    first_seen       = MIN(@timestamp),
+    last_seen        = MAX(@timestamp)
+  BY winlog.event_data.SourceIp, winlog.event_data.DestinationIp
+| WHERE unique_ports >= 5
+| KEEP winlog.event_data.SourceIp, winlog.event_data.DestinationIp, connection_count, unique_ports, first_seen, last_seen
+| SORT unique_ports DESC

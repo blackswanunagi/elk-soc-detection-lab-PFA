@@ -1,0 +1,15 @@
+// 20. PowerShell History Clearing
+// Severity: High | Risk score: 73 | MITRE ATT&CK: T1070.003
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4688"
+  AND @timestamp >= NOW() - 1 day
+  AND TO_LOWER(winlog.event_data.CommandLine) RLIKE ".*(clear-history|remove-item.*(consolehost_history|psreadline)|set-content.*(consolehost_history|psreadline)|clear-content.*(consolehost_history|psreadline)|del.*consolehost_history).*"
+| KEEP @timestamp,
+       host.name,
+       user.name,
+       winlog.event_data.NewProcessName,
+       winlog.event_data.CommandLine,
+       winlog.event_data.ParentProcessName,
+       _id
+| SORT @timestamp DESC

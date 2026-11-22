@@ -1,0 +1,3 @@
+# 17. Account Disabled or Deleted - Winlogbeat
+# Severity: High | Risk score: 73 | MITRE ATT&CK: T1531
+event.code: 4726 OR event.code: 4725

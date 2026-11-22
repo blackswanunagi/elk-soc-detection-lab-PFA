@@ -1,0 +1,12 @@
+// 16. Failed RDP Logon - Winlogbeat
+// Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1110
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4625"
+  AND winlog.event_data.LogonType == "3"
+| KEEP @timestamp, _id, _version, _index,
+       event.code,
+       winlog.event_data.LogonType,
+       winlog.event_data.TargetUserName,
+       winlog.event_data.IpAddress
+| LIMIT 100

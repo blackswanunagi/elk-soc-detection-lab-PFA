@@ -1,0 +1,18 @@
+// 19. SSH Authorized Key Addition
+// Severity: Critical | Risk score: 90 | MITRE ATT&CK: T1098.004
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4688"
+  AND @timestamp >= NOW() - 1 day
+  AND (
+    TO_LOWER(winlog.event_data.CommandLine) RLIKE ".*(authorized_keys|authorizedkeys).*"
+    OR TO_LOWER(winlog.event_data.CommandLine) RLIKE ".*(add-content|set-content|out-file|echo|>>).*ssh.*"
+  )
+| KEEP @timestamp,
+       host.name,
+       winlog.event_data.SubjectUserName,
+       winlog.event_data.NewProcessName,
+       winlog.event_data.CommandLine,
+       winlog.event_data.ParentProcessName,
+       _id
+| SORT @timestamp DESC

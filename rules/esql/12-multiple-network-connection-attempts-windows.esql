@@ -1,0 +1,15 @@
+// 12. Multiple Network Connection Attempts - Windows
+// Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1046
+
+FROM winlogbeat-*
+| WHERE @timestamp >= NOW() - 5 minutes
+  AND event.code == "3"
+  AND winlog.event_data.SourceIp IS NOT NULL
+  AND winlog.event_data.DestinationPort IS NOT NULL
+| STATS
+    connection_count = COUNT(*),
+    distinct_ports   = COUNT_DISTINCT(winlog.event_data.DestinationPort),
+    ports            = VALUES(winlog.event_data.DestinationPort)
+  BY winlog.event_data.SourceIp, host.name
+| WHERE connection_count >= 5 AND distinct_ports >= 5
+| KEEP winlog.event_data.SourceIp, host.name, connection_count, distinct_ports, ports

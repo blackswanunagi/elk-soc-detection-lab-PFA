@@ -1,0 +1,4 @@
+# 23. Multiple Failed Logons - Winlogbeat
+# Severity: High | Risk score: 73 | MITRE ATT&CK: T1110
+# Rule type: Threshold - at least 5 events grouped by winlog.event_data.IpAddress.keyword
+event.code: 4625

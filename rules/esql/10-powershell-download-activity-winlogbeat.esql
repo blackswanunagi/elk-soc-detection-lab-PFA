@@ -1,0 +1,24 @@
+// 10. PowerShell Download Activity - Winlogbeat
+// Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1105
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE host.os.type == "windows"
+  AND winlog.event_id == "4104"
+  AND (
+    winlog.event_data.ScriptBlockText LIKE "*Invoke-WebRequest*"
+    OR winlog.event_data.ScriptBlockText LIKE "*Invoke-RestMethod*"
+    OR winlog.event_data.ScriptBlockText LIKE "*Start-BitsTransfer*"
+    OR winlog.event_data.ScriptBlockText LIKE "*Net.WebClient*"
+    OR winlog.event_data.ScriptBlockText LIKE "*DownloadFile*"
+    OR winlog.event_data.ScriptBlockText LIKE "*DownloadString*"
+    OR winlog.event_data.ScriptBlockText LIKE "*DownloadData*"
+    OR winlog.event_data.ScriptBlockText LIKE "*DownloadFileAsync*"
+    OR winlog.event_data.ScriptBlockText LIKE "*HttpClient*"
+    OR winlog.event_data.ScriptBlockText LIKE "*HttpWebRequest*"
+    OR winlog.event_data.ScriptBlockText LIKE "*GetStringAsync*"
+    OR winlog.event_data.ScriptBlockText LIKE "*GetByteArrayAsync*"
+    OR winlog.event_data.ScriptBlockText LIKE "*GetAsync*"
+  )
+| KEEP @timestamp, host.name, host.ip, winlog.user.name, winlog.event_id, winlog.channel,
+       winlog.provider_name, winlog.event_data.ScriptBlockText, message, _id, _version, _index
+| SORT @timestamp DESC

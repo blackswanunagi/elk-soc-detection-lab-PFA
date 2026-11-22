@@ -1,0 +1,34 @@
+id,name,severity,risk_score,mitre_attack,language,file
+01,Suspicious File Download,High,73,T1105,ES|QL,rules/esql/01-suspicious-file-download.esql
+02,Windows Event Log Clearing,High,73,T1070.001,ES|QL,rules/esql/02-windows-event-log-clearing.esql
+03,Security Service Stop or Disable,Critical,92,T1562.001,ES|QL,rules/esql/03-security-service-stop-or-disable.esql
+04,SSH Single-account Brute Force - Windows,High,73,T1110.001,ES|QL,rules/esql/04-ssh-single-account-brute-force-windows.esql
+05,Successful RDP Login,Medium,47,T1021.001,ES|QL,rules/esql/05-successful-rdp-login.esql
+06,Suspicious Network Connection - Winlogbeat,Medium,50,"T1105, T1059.001",ES|QL,rules/esql/06-suspicious-network-connection-winlogbeat.esql
+07,Connexion reussie hors horaires - Windows,Medium,47,-,ES|QL,rules/esql/07-connexion-reussie-hors-horaires-windows.esql
+08,SSH Username Spraying,High,73,T1110.003,ES|QL,rules/esql/08-ssh-username-spraying.esql
+09,Process Executed from Temp or AppData - Winlogbeat,Medium,47,"T1204.002, T1036",ES|QL,rules/esql/09-process-executed-from-temp-or-appdata-winlogbeat.esql
+10,PowerShell Download Activity - Winlogbeat,Medium,47,T1105,ES|QL,rules/esql/10-powershell-download-activity-winlogbeat.esql
+11,Windows Firewall Rule Modification - Winlogbeat,High,73,T1562.004,KQL/Threshold,rules/kql/11-windows-firewall-rule-modification-winlogbeat.kql
+12,Multiple Network Connection Attempts - Windows,Medium,47,T1046,ES|QL,rules/esql/12-multiple-network-connection-attempts-windows.esql
+13,TCP Network Scan - Windows,Medium,47,T1046,ES|QL,rules/esql/13-tcp-network-scan-windows.esql
+14,Successful Login After Multiple Failures - Windows,High,73,T1110,ES|QL,rules/esql/14-successful-login-after-multiple-failures-windows.esql
+15,SSH Root Login Detected,High,73,T1078,ES|QL,rules/esql/15-ssh-root-login-detected.esql
+16,Failed RDP Logon - Winlogbeat,Medium,47,T1110,ES|QL,rules/esql/16-failed-rdp-logon-winlogbeat.esql
+17,Account Disabled or Deleted - Winlogbeat,High,73,T1531,KQL/Threshold,rules/kql/17-account-disabled-or-deleted-winlogbeat.kql
+18,Repeated Administrator Login Failures,High,73,T1110,ES|QL,rules/esql/18-repeated-administrator-login-failures.esql
+19,SSH Authorized Key Addition,Critical,90,T1098.004,ES|QL,rules/esql/19-ssh-authorized-key-addition.esql
+20,PowerShell History Clearing,High,73,T1070.003,ES|QL,rules/esql/20-powershell-history-clearing.esql
+21,Suspicious PowerShell Invocation Based on Parent Process - Winlogbeat,High,73,T1059.001,ES|QL,rules/esql/21-suspicious-powershell-invocation-based-on-parent-process-winlogbeat.esql
+22,Administrator Shell Execution,High,73,T1059,ES|QL,rules/esql/22-administrator-shell-execution.esql
+23,Multiple Failed Logons - Winlogbeat,High,73,T1110,KQL/Threshold,rules/kql/23-multiple-failed-logons-winlogbeat.kql
+24,Windows Audit Policy Modification,High,73,T1562.002,ES|QL,rules/esql/24-windows-audit-policy-modification.esql
+25,Windows Password Change Detected,Medium,47,-,ES|QL,rules/esql/25-windows-password-change-detected.esql
+26,Windows Scheduled Task Creation,High,73,T1053.005,ES|QL,rules/esql/26-windows-scheduled-task-creation.esql
+27,SSH Login Attempt - Nonexistent Account,Medium,47,T1110,ES|QL,rules/esql/27-ssh-login-attempt-nonexistent-account.esql
+28,Suspicious PowerShell Arguments - Winlogbeat,Medium,47,T1059.001,ES|QL,rules/esql/28-suspicious-powershell-arguments-winlogbeat.esql
+29,Suspicious Reverse Shell Command,Critical,90,T1059,ES|QL,rules/esql/29-suspicious-reverse-shell-command.esql
+30,Windows Service Creation - Winlogbeat,Medium,47,T1543.003,KQL/Threshold,rules/kql/30-windows-service-creation-winlogbeat.kql
+31,User Added to Administrators Group - Winlogbeat,Critical,90,T1098.007,ES|QL,rules/esql/31-user-added-to-administrators-group-winlogbeat.esql
+32,Windows Process Creation - Winlogbeat,Medium,47,T1059,KQL/Threshold,rules/kql/32-windows-process-creation-winlogbeat.kql
+33,Windows Account Creation - Winlogbeat,Medium,47,T1136.001,KQL/Threshold,rules/kql/33-windows-account-creation-winlogbeat.kql

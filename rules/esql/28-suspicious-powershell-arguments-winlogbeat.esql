@@ -1,0 +1,19 @@
+// 28. Suspicious PowerShell Arguments - Winlogbeat
+// Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1059.001
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE host.os.type == "windows"
+  AND event.type == "start"
+  AND event.code == "1"
+  AND process.name == "powershell.exe"
+  AND @timestamp >= NOW() - 1 day
+  AND TO_LOWER(process.command_line) RLIKE ".*(-enc|-encodedcommand|invoke-expression|invoke-webrequest|webclient|downloadstring|downloadfile|frombase64string|reflection\.assembly|memorystream|writeallbytes|net\.sockets\.tcpclient|-join|-bxor|\|iex|-nop|-noprofile|-w hidden|windowstyle hidden|-noni|noninteractive|bypass|io\.compression).*"
+| KEEP @timestamp,
+       host.name,
+       user.name,
+       process.name,
+       process.command_line,
+       process.parent.name,
+       process.parent.command_line,
+       _id, _version, _index
+| SORT @timestamp DESC

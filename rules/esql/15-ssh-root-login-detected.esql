@@ -1,0 +1,11 @@
+// 15. SSH Root Login Detected
+// Severity: High | Risk score: 73 | MITRE ATT&CK: T1078
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE winlog.channel == "OpenSSH/Operational"
+  AND message LIKE "*Accepted*for root from*"
+  AND @timestamp >= NOW() - 1 hour
+| GROK message "Accepted %{DATA:auth_method} for root from %{IP:source_ip} port %{NUMBER:port} %{GREEDYDATA:key_info}"
+| WHERE source_ip IS NOT NULL
+| KEEP @timestamp, host.name, source_ip, auth_method, port, key_info, _id, _version, _index
+| SORT @timestamp DESC

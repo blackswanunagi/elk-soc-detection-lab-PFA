@@ -1,0 +1,18 @@
+// 08. SSH Username Spraying
+// Severity: High | Risk score: 73 | MITRE ATT&CK: T1110.003
+
+FROM winlogbeat-*
+| WHERE winlog.channel == "OpenSSH/Operational"
+  AND message LIKE "*Failed password*"
+  AND @timestamp >= NOW() - 1 hour
+| GROK message "Failed password for( invalid user)? %{DATA:target_user} from %{IP:source_ip} port %{NUMBER:port} ssh2"
+| WHERE source_ip IS NOT NULL
+| STATS
+    attempts       = COUNT(*),
+    distinct_users = COUNT_DISTINCT(target_user),
+    first_attempt  = MIN(@timestamp),
+    last_attempt   = MAX(@timestamp)
+  BY host.name, source_ip
+| WHERE attempts >= 5 AND distinct_users >= 3
+| KEEP host.name, source_ip, attempts, distinct_users, first_attempt, last_attempt
+| SORT attempts DESC

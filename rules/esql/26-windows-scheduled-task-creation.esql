@@ -1,0 +1,14 @@
+// 26. Windows Scheduled Task Creation
+// Severity: High | Risk score: 73 | MITRE ATT&CK: T1053.005
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4698"
+  AND @timestamp >= NOW() - 1 day
+| KEEP @timestamp,
+       host.name,
+       user.name,
+       winlog.event_data.SubjectUserName,
+       winlog.event_data.TaskName,
+       winlog.event_data.SubjectDomainName,
+       _id
+| SORT @timestamp DESC

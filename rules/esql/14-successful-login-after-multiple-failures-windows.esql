@@ -1,0 +1,23 @@
+// 14. Successful Login After Multiple Failures - Windows
+// Severity: High | Risk score: 73 | MITRE ATT&CK: T1110
+
+FROM winlogbeat-*
+| WHERE event.code IN ("4624", "4625")
+  AND @timestamp >= NOW() - 15 minutes
+  AND source.ip IS NOT NULL
+  AND source.ip NOT IN ("-", "::1", "127.0.0.1")
+  AND user.name IS NOT NULL
+  AND user.name NOT IN ("SYSTEM", "Système", "NETWORK SERVICE", "LOCAL SERVICE", "ANONYMOUS LOGON")
+  AND user.name NOT LIKE "%$"
+| STATS
+    failed_logins = COUNT(CASE(event.code == "4625", 1, NULL)),
+    first_failure = MIN(CASE(event.code == "4625", @timestamp, NULL)),
+    last_failure  = MAX(CASE(event.code == "4625", @timestamp, NULL)),
+    last_success  = MAX(CASE(event.code == "4624", @timestamp, NULL))
+  BY user.name, source.ip
+| WHERE failed_logins >= 3
+  AND last_success IS NOT NULL
+  AND last_success > last_failure
+  AND DATE_DIFF("minutes", last_failure, last_success) <= 5
+| KEEP user.name, source.ip, failed_logins, first_failure, last_failure, last_success
+| SORT last_success DESC

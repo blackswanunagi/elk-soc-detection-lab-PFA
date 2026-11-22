@@ -1,0 +1,15 @@
+// 03. Security Service Stop or Disable
+// Severity: Critical | Risk score: 92 | MITRE ATT&CK: T1562.001
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4688"
+  AND @timestamp >= NOW() - 1 day
+  AND TO_LOWER(winlog.event_data.CommandLine) RLIKE ".*(sc\.exe.*stop|sc\.exe.*config.*(disabled|demand)|net\.exe.*stop|net1\.exe.*stop|stop-service|set-service.*-startuptype.*disabled).*"
+| KEEP @timestamp,
+       host.name,
+       user.name,
+       winlog.event_data.NewProcessName,
+       winlog.event_data.CommandLine,
+       winlog.event_data.ParentProcessName,
+       _id
+| SORT @timestamp DESC

@@ -1,0 +1,15 @@
+// 18. Repeated Administrator Login Failures
+// Severity: High | Risk score: 73 | MITRE ATT&CK: T1110
+
+FROM winlogbeat-*
+| WHERE event.code == "4625"
+  AND @timestamp >= NOW() - 1 day
+  AND TO_LOWER(winlog.event_data.TargetUserName) RLIKE ".*(admin|administrator).*"
+| STATS
+    failure_count = COUNT(*),
+    first_failure = MIN(@timestamp),
+    last_failure  = MAX(@timestamp)
+  BY host.name, winlog.event_data.TargetUserName, source.ip
+| WHERE failure_count >= 5
+| KEEP host.name, winlog.event_data.TargetUserName, source.ip, failure_count, first_failure, last_failure
+| SORT failure_count DESC

@@ -1,0 +1,15 @@
+// 29. Suspicious Reverse Shell Command
+// Severity: Critical | Risk score: 90 | MITRE ATT&CK: T1059
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE event.code == "4688"
+  AND @timestamp >= NOW() - 1 day
+  AND TO_LOWER(winlog.event_data.CommandLine) RLIKE ".*(nc\.exe|ncat\.exe|netcat|tcpclient|networkstream|-encodedcommand).*"
+| KEEP @timestamp,
+       host.name,
+       user.name,
+       winlog.event_data.NewProcessName,
+       winlog.event_data.CommandLine,
+       winlog.event_data.ParentProcessName,
+       _id
+| SORT @timestamp DESC

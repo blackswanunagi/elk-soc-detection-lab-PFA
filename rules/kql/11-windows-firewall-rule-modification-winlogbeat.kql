@@ -1,0 +1,3 @@
+# 11. Windows Firewall Rule Modification - Winlogbeat
+# Severity: High | Risk score: 73 | MITRE ATT&CK: T1562.004
+event.code: 4946 OR event.code: 4947 OR event.code: 4948 OR event.code: 4950 OR event.code: 5025

@@ -1,0 +1,13 @@
+// 07. Connexion reussie hors horaires - Windows
+// Severity: Medium | Risk score: 47 | MITRE ATT&CK: -
+
+FROM winlogbeat-* METADATA _id, _version, _index
+| WHERE @timestamp >= NOW() - 1 day
+  AND (
+    event.code == "4624"
+    OR (winlog.channel == "OpenSSH/Operational" AND message LIKE "*Accepted*")
+  )
+| EVAL hour = DATE_EXTRACT("hour", @timestamp)
+| WHERE hour < 8 OR hour >= 18
+| KEEP @timestamp, host.name, event.code, user.name, source.ip, message, _id, _version, _index
+| SORT @timestamp DESC

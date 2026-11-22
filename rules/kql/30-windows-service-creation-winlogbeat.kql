@@ -1,0 +1,4 @@
+# 30. Windows Service Creation - Winlogbeat
+# Severity: Medium | Risk score: 47 | MITRE ATT&CK: T1543.003
+# Rule type: Query
+event.code: 7045

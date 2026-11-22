@@ -1,0 +1,50 @@
+# Winlogbeat 9.5.0 - Windows event collection for the SOC lab
+# Reconstructed from the lab configuration. Adjust event IDs to your audit policy.
+# Note: Windows limits a single event_id filter to 22 IDs; split the Security
+# channel into several entries if Winlogbeat reports an error.
+
+winlogbeat.event_logs:
+
+  - name: Application
+    ignore_older: 72h
+
+  - name: OpenSSH/Operational
+
+  - name: System
+    event_id: 7036, 7040, 7042, 7045, 6005, 6006, 6008
+
+  - name: Security
+    event_id: >
+      1102,
+      4624, 4625, 4634, 4647, 4648,
+      4672, 4673, 4674,
+      4688, 4689,
+      4697, 4698, 4702, 4719,
+      4720, 4722, 4723, 4724, 4725, 4726,
+      4732, 4733, 4738,
+      4740, 4742,
+      4756, 4757,
+      4768, 4769, 4770, 4771, 4776,
+      4781, 4798, 4799, 4964,
+      5140, 5142, 5143, 5144, 5145,
+      5152, 5157, 5379,
+      4946, 4947, 4948, 4950, 5025
+
+  - name: Microsoft-Windows-Sysmon/Operational
+
+  - name: Windows PowerShell
+    event_id: 1, 5, 400, 403, 600, 800
+
+  - name: Microsoft-Windows-PowerShell/Operational
+    event_id: 4103, 4104, 4105, 4106
+
+  - name: ForwardedEvents
+    tags: [forwarded]
+
+# ---------------------------- Logstash Output ----------------------------
+output.logstash:
+  hosts: ["ELK_SERVER_IP:5044"]
+  # Lab only: traffic is not encrypted. Enable TLS before any real use:
+  # ssl.certificate_authorities: ["C:/ProgramData/winlogbeat/ca.crt"]
+  # ssl.certificate: "C:/ProgramData/winlogbeat/winlogbeat.crt"
+  # ssl.key: "C:/ProgramData/winlogbeat/winlogbeat.key"
